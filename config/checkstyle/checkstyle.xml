@@ -9,6 +9,8 @@
 <module name="Checker">
     <property name="severity" value="error"/>
     <property name="fileExtensions" value="java"/>
+    <!-- Count tabs as 4 columns, matching the IntelliJ default used in this repo. -->
+    <property name="tabWidth" value="4"/>
 
     <module name="NewlineAtEndOfFile"/>
     <module name="LineLength">
