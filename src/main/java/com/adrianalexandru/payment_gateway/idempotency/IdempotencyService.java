@@ -31,14 +31,13 @@ public class IdempotencyService {
 			return new Replay(key.getResponseCode(), key.getResponseBody());
 		}
 		
-		
 		IdempotencyKey newKey = new IdempotencyKey(idempotencyKey, requestPath, requestHash);
 		try {
-			repository.saveAndFlush(newKey);
+			IdempotencyKey savedKey = repository.saveAndFlush(newKey);
+			return new Proceed(savedKey);
 		} catch (DataIntegrityViolationException e) {
 			return new InProgress();
 		}
-		return new Proceed(newKey);
 	}
 	
 	public void complete(IdempotencyKey key, UUID paymentId, int responseCode, String responseBody) {
@@ -48,7 +47,7 @@ public class IdempotencyService {
 	
 	public void release(IdempotencyKey key) {
 		if (!key.isInProgress()) {
-			throw new IllegalStateException("Idempotency key " + key + " is not in progress");
+			throw new IllegalStateException("Idempotency key " + key.getIdempotencyKey() + " is not in progress");
 		}
 		repository.delete(key);
 	}
