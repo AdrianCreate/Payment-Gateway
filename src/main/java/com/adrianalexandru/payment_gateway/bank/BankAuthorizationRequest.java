@@ -4,10 +4,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record BankAuthorizationRequest(
 		@JsonProperty("card_number") String cardNumber,
-		long amount,
 		@JsonProperty("expiry_month") int expiryMonth,
 		@JsonProperty("expiry_year") int expiryYear,
-		String cvv) {
+		String cvv,
+		long amount) {
 	
 	@Override
 	public String toString() {
